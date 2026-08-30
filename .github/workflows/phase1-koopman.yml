@@ -1,0 +1,88 @@
+name: ALCYONE Phase 1 - Koopman Training
+
+on:
+  push:
+    paths:
+      - 'ALCYONE/src/koopman/**'
+      - 'ALCYONE/probes/**'
+      - 'ALCYONE/requirements.txt'
+  pull_request:
+    paths:
+      - 'ALCYONE/src/koopman/**'
+      - 'ALCYONE/probes/**'
+      - 'ALCYONE/requirements.txt'
+
+jobs:
+  koopman_training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          
+      - name: Install dependencies
+        run: |
+          pip install -r ALCYONE/requirements.txt
+          
+      - name: Generate synthetic TCV data
+        run: |
+          cd ALCYONE
+          python src/koopman/generate_synthetic.py \
+            --output_dir data/synthetic \
+            --n_shots 50 \
+            --n_probes 32 \
+            --n_timesteps 2000
+            
+      - name: Preprocess data
+        run: |
+          cd ALCYONE
+          python src/koopman/prepare_tcv_data.py \
+            --shot_list data/synthetic/shot_list.txt \
+            --probe_locations data/synthetic/probe_locations.csv \
+            --output data/tcv_koopman_dataset.npz \
+            --preprocess detrend,normalize,outlier_remove \
+            --max_shots 50
+            
+      - name: Train Koopman model
+        run: |
+          cd ALCYONE
+          python src/koopman/train_sindy.py \
+            --data data/tcv_koopman_dataset.npz \
+            --library polynomial \
+            --sparsity_threshold 0.01 \
+            --n_modes 10 \
+            --output models/koopman_tcv_10mode.pkl
+            
+      - name: Validate model
+        run: |
+          cd ALCYONE
+          python src/koopman/validate.py \
+            --model models/koopman_tcv_10mode.pkl \
+            --test_shots data/tcv_koopman_dataset.npz
+            
+      - name: Kill criterion: Prediction horizon
+        run: |
+          cd ALCYONE
+          python probes/koopman_horizon.py \
+            --model models/koopman_tcv_10mode.pkl \
+            --threshold 5.0
+
+  unit_tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r ALCYONE/requirements.txt
+      - name: Run unit tests
+        run: |
+          cd ALCYONE
+          python -m pytest tests/unit/ -v

@@ -1,0 +1,9 @@
+{
+  "suppression_rate": 0.7567,
+  "time_to_suppress_ms": null,
+  "total_control_effort": 28345.971042521163,
+  "peak_coil_current_kA": 2.1473931322582316,
+  "false_trigger_rate": 0.00195,
+  "final_n1_amplitude": 0.9351383163888722,
+  "n_steps": 20000
+}

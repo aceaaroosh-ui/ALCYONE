@@ -1,0 +1,26 @@
+name = "alcyone_core"
+version = "0.1.0"
+description = "FPGA-Accelerated Plasma Disruption Avoidance Core"
+authors = ["Infinity Stones Team"]
+license = "Apache-2.0"
+
+[deps]
+JAX = "0.4"
+acados = "3.6"
+ControlSystems = "0.5"
+LinearAlgebra = "1.0"
+SparseArrays = "1.0"
+DifferentialEquations = "7.0"
+Optim = "1.0"
+BlackBoxOptim = "0.6"
+Turing = "0.25"
+Distributions = "0.25"
+CSV = "0.10"
+DataFrames = "1.0"
+JLD2 = "0.4"
+JSON3 = "1.0"
+YAML = "0.4"
+
+[extras]
+test = ["Test", "Aqua", "BenchmarkTools"]
+dev = ["Revise", "Pluto", "ProfileView"]

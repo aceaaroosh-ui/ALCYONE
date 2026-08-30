@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "target": "claude",
+  "profile": "developer",
+  "include": [
+    "skill:python-patterns",
+    "skill:python-testing",
+    "skill:pytorch-patterns",
+    "skill:e2e-testing",
+    "skill:documentation-lookup",
+    "skill:search-first",
+    "skill:security-review",
+    "skill:tdd-workflow",
+    "skill:codebase-onboarding",
+    "skill:verification-loop",
+    "skill:production-audit",
+    "skill:git-workflow",
+    "skill:github-ops"
+  ],
+  "options": {
+    "project": "alcyone",
+    "scripts": {
+      "test": "python -m pytest tests/ -v --cov=src --cov-report=term-missing",
+      "lint": "ruff check src/ tests/",
+      "typecheck": "mypy src/",
+      "format": "ruff format src/ tests/",
+      "train": "python src/koopman/train_sindy.py --data data/tcv_koopman_dataset.npz --library polynomial --n_modes 10 --output models/koopman_tcv_10mode.pkl",
+      "validate": "python src/koopman/validate.py --model models/koopman_tcv_10mode.pkl --test_shots data/tcv_koopman_dataset.npz",
+      "horizon": "python probes/koopman_horizon.py --model models/koopman_tcv_10mode.pkl --threshold 5.0"
+    },
+    "env": {
+      "PYTHONPATH": "src"
+    }
+  }
+}

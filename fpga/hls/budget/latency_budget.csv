@@ -1,0 +1,11 @@
+Stage,Latency_ns,Cumulative_ns
+ADC sample,0.0,1000.0
+GTY deserializer,50.0,50.0
+NoC to AIE,50.0,100.0
+Koopman eval (AIE),32.0,132.0
+AIE stream to MPC,50.0,182.0
+MPC solve (AIE),15000.0,15182.0
+AIE to NoC,50.0,15232.0
+NoC to PL,50.0,15282.0
+PL DAC interface,50.0,15332.0
+GTY serializer + DAC,50.0,15382.0

@@ -1,0 +1,6 @@
+Resource,Total,Used,Utilization %,Margin %
+aie_tiles,400,20,5.0,95.0
+lut,1144128,65000,5.7,94.3
+bram_36k,1968,43,2.2,97.8
+dsp,8208,320,3.9,96.1
+power_w,40,10.5,26.2,73.8

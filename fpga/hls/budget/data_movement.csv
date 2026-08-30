@@ -1,0 +1,5 @@
+Path,Bandwidth_Gbps,Latency_ns,FIFO_Depth,FIFO_Width
+ADC (GTY) -> NoC -> AIE (koopman),32.0,150,64,512
+AIE (koopman) -> NoC -> AIE (mpc),64.0,50,32,128
+AIE (mpc) -> NoC -> PL (DAC),12.0,100,32,128
+DDR4 -> AIE (model weights),25.6,200,128,512
